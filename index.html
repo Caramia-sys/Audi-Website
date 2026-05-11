@@ -1,0 +1,1421 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audi | Vorsprung durch Technik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --audi-red: #ff0000;
+            --audi-dark: #0a0a0a;
+            --audi-darker: #050505;
+            --audi-gray: #1a1a1a;
+            --audi-light-gray: #2a2a2a;
+            --audi-silver: #c0c0c0;
+            --audi-white: #f5f5f5;
+            --audi-accent: #e60012;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--audi-dark);
+            color: var(--audi-white);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--audi-darker);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--audi-accent);
+            border-radius: 3px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 4%;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 30px;
+        }
+
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-text {
+            font-family: 'Audiowide', cursive;
+            font-size: 1.5rem;
+            color: var(--audi-white);
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--audi-silver);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--audi-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--audi-white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-actions button {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--audi-white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-actions button:hover {
+            background: var(--audi-accent);
+            border-color: var(--audi-accent);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--audi-white);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--audi-darker);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            transition: right 0.4s ease;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu a {
+            color: var(--audi-white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--audi-darker) 0%, var(--audi-dark) 50%, #111 100%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid rgba(230, 0, 18, 0.5);
+            color: var(--audi-accent);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            color: var(--audi-accent);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--audi-silver);
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--audi-accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #cc0010;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(230, 0, 18, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--audi-white);
+            padding: 1rem 2.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--audi-white);
+            background: rgba(255,255,255,0.05);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-car {
+            position: absolute;
+            bottom: -5%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 1200px;
+            z-index: 1;
+            opacity: 0.15;
+            filter: grayscale(100%) brightness(0.5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--audi-silver);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 1.2rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Models Section */
+        .models {
+            padding: 8rem 4%;
+            background: var(--audi-darker);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            color: var(--audi-silver);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+            background: var(--audi-accent);
+            margin: 1.5rem auto;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .model-card {
+            background: var(--audi-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.8) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(230, 0, 18, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .model-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .model-card:hover .model-image {
+            transform: scale(1.05);
+        }
+
+        .model-info {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .model-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(230, 0, 18, 0.15);
+            color: var(--audi-accent);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .model-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .model-info p {
+            color: var(--audi-silver);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .model-specs {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .spec {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spec-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--audi-white);
+        }
+
+        .spec-label {
+            font-size: 0.75rem;
+            color: var(--audi-silver);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .model-link {
+            color: var(--audi-accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .model-link:hover {
+            gap: 1rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 4%;
+            background: var(--audi-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230, 0, 18, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--audi-accent), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(230, 0, 18, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(230, 0, 18, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--audi-accent);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--audi-silver);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 8rem 4%;
+            background: var(--audi-darker);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 280px);
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.8rem;
+            color: var(--audi-silver);
+        }
+
+        /* Specs Section */
+        .specs {
+            padding: 8rem 4%;
+            background: var(--audi-dark);
+        }
+
+        .specs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .specs-image {
+            position: relative;
+        }
+
+        .specs-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .specs-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--audi-accent);
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .specs-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .specs-content p {
+            color: var(--audi-silver);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .specs-list {
+            list-style: none;
+        }
+
+        .specs-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+        }
+
+        .specs-list li span:first-child {
+            color: var(--audi-silver);
+        }
+
+        .specs-list li span:last-child {
+            font-weight: 600;
+            color: var(--audi-white);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 8rem 4%;
+            background: linear-gradient(135deg, var(--audi-darker) 0%, #1a0a0a 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(230, 0, 18, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            color: var(--audi-silver);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--audi-darker);
+            padding: 5rem 4% 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+        }
+
+        .footer-brand .logo-text {
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-brand p {
+            color: var(--audi-silver);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--audi-silver);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--audi-accent);
+            border-color: var(--audi-accent);
+            color: white;
+        }
+
+        .footer-column h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: var(--audi-white);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--audi-silver);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--audi-accent);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--audi-silver);
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--audi-silver);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--audi-white);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 200px);
+            }
+            .gallery-item.large {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+            .specs-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 200px);
+            }
+            .gallery-item.large,
+            .gallery-item.wide {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-actions button {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 50 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="10" cy="15" rx="8" ry="12" stroke="white" stroke-width="2" fill="none"/>
+                    <ellipse cx="25" cy="15" rx="8" ry="12" stroke="white" stroke-width="2" fill="none"/>
+                    <ellipse cx="40" cy="15" rx="8" ry="12" stroke="white" stroke-width="2" fill="none"/>
+                    <line x1="18" y1="15" x2="18" y2="15" stroke="white" stroke-width="2"/>
+                    <line x1="33" y1="15" x2="33" y2="15" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            <span class="logo-text">AUDI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#models">Models</a></li>
+            <li><a href="#features">Innovation</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#specs">Performance</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button><i class="fas fa-search"></i></button>
+            <button>Build & Price</button>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#models">Models</a>
+        <a href="#features">Innovation</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#specs">Performance</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">The Future of Driving</div>
+            <h1>Progress is <span>Never</span> Silent</h1>
+            <p>Experience the pinnacle of German engineering. Where precision meets passion, and every journey becomes an unforgettable adventure.</p>
+            <div class="hero-buttons">
+                <a href="#models" class="btn-primary">Explore Models</a>
+                <a href="#contact" class="btn-secondary">Book Test Drive</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Models Section -->
+    <section class="models" id="models">
+        <div class="section-header reveal">
+            <h2>Our Models</h2>
+            <div class="section-line"></div>
+            <p>Discover the perfect blend of luxury, performance, and innovation</p>
+        </div>
+        <div class="models-grid">
+            <div class="model-card reveal">
+                <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=600&h=400&fit=crop" alt="Audi A4" class="model-image">
+                <div class="model-info">
+                    <span class="model-badge">Sedan</span>
+                    <h3>Audi A4</h3>
+                    <p>The perfect balance of luxury and everyday practicality.</p>
+                    <div class="model-specs">
+                        <div class="spec">
+                            <span class="spec-value">261</span>
+                            <span class="spec-label">HP</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-value">5.6s</span>
+                            <span class="spec-label">0-60 mph</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-value">AWD</span>
+                            <span class="spec-label">Quattro</span>
+                        </div>
+                    </div>
+                    <a href="#" class="model-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="model-card reveal">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&h=400&fit=crop" alt="Audi Q5" class="model-image">
+                <div class="model-info">
+                    <span class="model-badge">SUV</span>
+                    <h3>Audi Q5</h3>
+                    <p>Versatile luxury SUV designed for every adventure.</p>
+                    <div class="model-specs">
+                        <div class="spec">
+                            <span class="spec-value">349</span>
+                            <span class="spec-label">HP</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-value">5.0s</span>
+                            <span class="spec-label">0-60 mph</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-value">AWD</span>
+                            <span class="spec-label">Quattro</span>
+                        </div>
+                    </div>
+                    <a href="#" class="model-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="model-card reveal">
+                <img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?w=600&h=400&fit=crop" alt="Audi R8" class="model-image">
+                <div class="model-info">
+                    <span class="model-badge">Supercar</span>
+                    <h3>Audi R8</h3>
+                    <p>The ultimate expression of Audi performance and design.</p>
+                    <div class="model-specs">
+                        <div class="spec">
+                            <span class="spec-value">602</span>
+                            <span class="spec-label">HP</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-value">3.1s</span>
+                            <span class="spec-label">0-60 mph</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-value">V10</span>
+                            <span class="spec-label">Engine</span>
+                        </div>
+                    </div>
+                    <a href="#" class="model-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="model-card reveal">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&h=400&fit=crop" alt="Audi e-tron" class="model-image">
+                <div class="model-info">
+                    <span class="model-badge">Electric</span>
+                    <h3>Audi e-tron GT</h3>
+                    <p>Electric performance that redefines what's possible.</p>
+                    <div class="model-specs">
+                        <div class="spec">
+                            <span class="spec-value">637</span>
+                            <span class="spec-label">HP</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-value">3.3s</span>
+                            <span class="spec-label">0-60 mph</span>
+                        </div>
+                        <div class="spec">
+                            <span class="spec-value">238</span>
+                            <span class="spec-label">Range mi</span>
+                        </div>
+                    </div>
+                    <a href="#" class="model-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header reveal">
+            <h2>Innovation & Technology</h2>
+            <div class="section-line"></div>
+            <p>Pushing the boundaries of what's possible on the road</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3>Virtual Cockpit</h3>
+                <p>A fully digital 12.3-inch instrument display that puts all the information you need right in your line of sight.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Audi Pre Sense</h3>
+                <p>Advanced safety systems that monitor your surroundings and prepare the vehicle for potential collisions.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>e-tron Technology</h3>
+                <p>Cutting-edge electric drivetrain delivering instant torque and zero emissions without compromise.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <h3>Audi Connect</h3>
+                <p>Seamless connectivity with 5G, Amazon Alexa integration, and over-the-air software updates.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3>Quattro AWD</h3>
+                <p>The legendary all-wheel-drive system that delivers unmatched traction and handling in any condition.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Matrix LED</h3>
+                <p>Intelligent lighting that adapts to road conditions, providing optimal visibility without dazzling others.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-header reveal">
+            <h2>The Audi Experience</h2>
+            <div class="section-line"></div>
+            <p>Every detail crafted with precision and passion</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large reveal">
+                <img src="https://images.unsplash.com/photo-1503376763036-066120622c74?w=800&h=800&fit=crop" alt="Audi Interior">
+                <div class="gallery-overlay">
+                    <h4>Luxury Interior</h4>
+                    <p>Crafted for the driver</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=400&fit=crop" alt="Audi Headlights">
+                <div class="gallery-overlay">
+                    <h4>Matrix LED</h4>
+                    <p>Intelligent lighting</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400&h=400&fit=crop" alt="Audi Wheels">
+                <div class="gallery-overlay">
+                    <h4>Performance Wheels</h4>
+                    <p>Engineered for speed</p>
+                </div>
+            </div>
+            <div class="gallery-item wide reveal">
+                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=400&fit=crop" alt="Audi on Road">
+                <div class="gallery-overlay">
+                    <h4>On the Road</h4>
+                    <p>Where performance meets the pavement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section class="specs" id="specs">
+        <div class="specs-container">
+            <div class="specs-image reveal">
+                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=700&fit=crop" alt="Audi RS">
+            </div>
+            <div class="specs-content reveal">
+                <h2>RS Performance</h2>
+                <p>The Audi RS lineup represents the absolute pinnacle of our engineering. Born on the track, refined for the road. Every RS model is a testament to our commitment to performance without compromise.</p>
+                <ul class="specs-list">
+                    <li>
+                        <span>Engine</span>
+                        <span>4.0L V8 Twin-Turbo</span>
+                    </li>
+                    <li>
+                        <span>Power Output</span>
+                        <span>591 HP @ 6,000 RPM</span>
+                    </li>
+                    <li>
+                        <span>Torque</span>
+                        <span>590 lb-ft @ 2,050 RPM</span>
+                    </li>
+                    <li>
+                        <span>Transmission</span>
+                        <span>8-Speed Tiptronic</span>
+                    </li>
+                    <li>
+                        <span>0-60 mph</span>
+                        <span>3.5 Seconds</span>
+                    </li>
+                    <li>
+                        <span>Top Speed</span>
+                        <span>190 mph</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="cta-content reveal">
+            <h2>Ready to Experience Audi?</h2>
+            <p>Schedule a test drive today and feel the difference that precision engineering makes. Our team is ready to help you find your perfect Audi.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">Schedule Test Drive</a>
+                <a href="#" class="btn-secondary">Find a Dealer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="logo-text">AUDI</span>
+                <p>Vorsprung durch Technik. Pioneering automotive excellence since 1909. Experience the future of driving today.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Models</h4>
+                <ul>
+                    <li><a href="#">A3 / S3 / RS 3</a></li>
+                    <li><a href="#">A4 / S4 / RS 4</a></li>
+                    <li><a href="#">A5 / S5 / RS 5</a></li>
+                    <li><a href="#">A6 / S6 / RS 6</a></li>
+                    <li><a href="#">A7 / S7 / RS 7</a></li>
+                    <li><a href="#">A8 / S8</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>SUVs</h4>
+                <ul>
+                    <li><a href="#">Q3 / SQ3 / RS Q3</a></li>
+                    <li><a href="#">Q5 / SQ5</a></li>
+                    <li><a href="#">Q7 / SQ7</a></li>
+                    <li><a href="#">Q8 / SQ8 / RS Q8</a></li>
+                    <li><a href="#">e-tron</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Owners</a></li>
+                    <li><a href="#">Service & Parts</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">Roadside Assistance</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Audi AG. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Cookie Settings</a>
+                <a href="#">Legal Notice</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const spans = hamburger.querySelectorAll('span');
+            if (mobileMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                const spans = hamburger.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>'''
